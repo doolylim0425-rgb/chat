@@ -21,7 +21,7 @@ let history=[],ctl=null;try{history=JSON.parse(localStorage.getItem('mango_chat'
 const save=()=>{try{localStorage.setItem('mango_chat',JSON.stringify(history.slice(-100)))}catch{}};
 function bubble(role,text){const d=document.createElement('div');d.className='m '+role;d.textContent=text;$('#log').append(d);$('#log').scrollTop=1e9;return d}
 function draw(){$('#log').textContent='';history.length?history.forEach(m=>bubble(m.role,m.content)):bubble('assistant','안녕하세요! 무엇을 도와드릴까요?')}
-fetch(SERVER+'/models').then(r=>r.json()).then(l=>l.forEach(m=>$('#model').add(new Option(m.name,m.id)))).catch(()=>bubble('assistant','서버에 연결하지 못했어요.'));
+fetch(SERVER+'/models?app=chat').then(r=>r.json()).then(l=>l.forEach(m=>$('#model').add(new Option(m.name,m.id)))).catch(()=>bubble('assistant','서버에 연결하지 못했어요.'));
 async function send(){
  if(ctl)return ctl.abort();
  const text=$('#input').value.trim();if(!text||!$('#model').value)return;

@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10130f"><title>망고 채팅</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#111214"><title>망고 채팅</title>
 <script>try{if(!localStorage.getItem('session')||!localStorage.getItem('account'))location.replace('/universe/?next=/chat/')}catch{}</script>
 
 <style>
@@ -11,8 +11,14 @@ select,button,textarea{font:inherit;font-size:16px;color:inherit;background:#222
 .m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.user{align-self:flex-end;background:#ffbd3f;color:#251900}.assistant{align-self:flex-start;background:#1f271c}
 .bar{display:flex;gap:8px;align-items:flex-end;margin:8px 12px;background:#fff;border-radius:26px;padding:6px 6px 6px 14px}
 textarea{flex:1;min-width:0;border:0;background:none;color:#111;resize:none;padding:8px 0}#send{width:42px;height:42px;border-radius:50%;border:0;background:#ffbd3f;color:#251900;padding:0;flex:none}
-</style></head><body>
-<header><a href="/universe/" aria-label="유니버스로">🥭</a><b>망고 채팅</b><select id="model" aria-label="모델"></select><button id="new">새 대화</button></header>
+</style><style id="ds">:root{--bg:#111214;--card:#1b1d20;--line:#2c2f34;--text:#f4f4f5;--sub:#9a9ea6;--accent:#ffb52e}
+body{background:var(--bg)!important;color:var(--text);font:16px/1.5 system-ui,sans-serif!important;text-align:left}
+h1,h2{font:700 28px/1.3 system-ui,sans-serif!important;text-align:left}small{font-size:13px;color:var(--sub)}
+button,input,select,textarea{border-radius:12px!important}button,select,input,textarea{background:var(--card);color:var(--text);border:1px solid var(--line)!important}
+button.p,button.go,#go{background:var(--accent)!important;color:#1d1400!important;border:0!important;font-weight:700}
+a{color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ib{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%!important;text-decoration:none}</style><style>header b{font-size:20px}.bar{background:var(--card);border-radius:20px}textarea{color:var(--text);border:0!important;background:none}#send{background:var(--accent);color:#1d1400;border:0!important;border-radius:50%!important}.m{border-radius:20px}.user{background:#2c2f34;color:var(--text)}.assistant{background:none;padding-left:0}</style></head><body>
+<header><a class="ib" href="/universe/" aria-label="유니버스로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a><b>망고 채팅</b><select id="model" aria-label="모델"></select><button id="new">새 대화</button></header>
 <div id="log" aria-live="polite"></div>
 <div class="bar"><textarea id="input" rows="1" placeholder="망고에게 물어보세요"></textarea><button id="send" aria-label="보내기">↑</button></div>
 <script>

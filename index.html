@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#111214"><title>망고 채팅</title>
-<script>try{if(!localStorage.getItem('session')||!localStorage.getItem('account'))location.replace('/universe/?next=/chat/')}catch{}</script>
+<script>try{if(!localStorage.getItem('session')||!localStorage.getItem('account'))location.replace('/universe/?t='+Date.now()+'&next=/chat/')}catch{}</script>
 
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#10130f;color:#f5f6f2;font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -51,4 +51,6 @@ $('#send').onclick=send;
 $('#input').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}};
 $('#new').onclick=()=>{history=[];save();draw()};
 draw();
-</script></body></html>
+</script><script>/* 홈 버튼: 저장된 옛 화면 대신 최신 유니버스 열기 */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/universe/"]');if(a)a.href='/universe/?t='+Date.now()},true);</script>
+</body></html>
